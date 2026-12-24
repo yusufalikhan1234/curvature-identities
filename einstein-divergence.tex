@@ -1,0 +1,50 @@
+\input{preamble}
+\title{The Einstein Tensor is Divergence-Free}
+\begin{document}
+\maketitle
+
+\section{Conventions and definitions}
+\input{conventions}
+
+\begin{definition}[Ricci, scalar and Einstein tensors]\label{def:einstein}
+Indices are raised with $g^{ab}$; in particular $\nab^a \coloneqq g^{ab}\nab_b$. Set
+$$R_{bd} \coloneqq \Rm{a}{bad}, \qquad R \coloneqq g^{bd}R_{bd}, \qquad G_{ab} \coloneqq R_{ab} - \tfrac12 R\,g_{ab}.$$
+\end{definition}
+
+\begin{fact}[Contracted Bianchi identity]\label{fact:contracted}
+The following is proved in the companion note \emph{The Contracted Bianchi Identity}:
+$$\nab^a R_{ab} = \tfrac12\,\nab_b R.$$
+\end{fact}
+
+\section{The divergence of the Einstein tensor}
+
+\begin{lemma}\label{lem:trace}
+$\nab^a\big(R\,g_{ab}\big) = \nab_b R$.
+\end{lemma}
+
+\begin{proof}
+By (E3) and $\nab g=0$, $\nab_e\big(R\,g_{ab}\big) = (\nab_e R)\,g_{ab} + R\,\nab_e g_{ab} = (\nab_e R)\,g_{ab}$. Hence
+$$\nab^a\big(R\,g_{ab}\big) = g^{ae}\nab_e\big(R\,g_{ab}\big) = g^{ae}g_{ab}\,\nab_e R = \delta^e{}_b\,\nab_e R = \nab_b R.$$
+\end{proof}
+
+\begin{theorem}[The Einstein tensor is divergence-free]\label{thm:einstein}
+$$\nab^a G_{ab} = 0.$$
+\end{theorem}
+
+\begin{proof}
+By Definition~\ref{def:einstein}, linearity of $\nab$, Fact~\ref{fact:contracted} and Lemma~\ref{lem:trace},
+$$\nab^a G_{ab} = \nab^a R_{ab} - \tfrac12\,\nab^a\big(R\,g_{ab}\big) = \tfrac12\,\nab_b R - \tfrac12\,\nab_b R = 0.$$
+\end{proof}
+
+\section{The Lean version}
+
+\begin{remark}[Statement]
+The file \lean{CurvatureIdentities/EinsteinDivergence.lean} proves this as \lean{covariantDivergence_einsteinComp}, for PhysLib's \lean{CoordinateMetric}: a metric given by its components in one chart of a spacetime of dimension $1+d$. The metric is assumed to be $C^3$ at the point and invertible near it, in place of $C^\infty$.
+\end{remark}
+
+\begin{remark}[Route]
+The Lean proof takes the same route. It first proves
+$$\nab_e G_{ab} = \nab_e R_{ab} - \tfrac12\,(\partial_e R)\,g_{ab}$$
+(\lean{covariantDerivZeroTwo_einsteinComp}), then contracts with $g^{ae}$ and applies the contracted Bianchi identity. The one difference is that $\nab_e$ of a tensor is \emph{defined} in Lean by the component formula of Convention~\ref{conv:extension}, so the product rule (E3) for $R\,g_{ab}$ is checked by direct expansion.
+\end{remark}
+\end{document}

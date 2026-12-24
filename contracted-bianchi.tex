@@ -1,0 +1,96 @@
+\input{preamble}
+\title{The Contracted Bianchi Identity}
+\begin{document}
+\maketitle
+
+\section{Conventions and definitions}
+\input{conventions}
+
+\begin{definition}[Contractions of the curvature]\label{def:ricci}
+Indices are lowered with $g_{ab}$ and raised with $g^{ab}$; in particular $\nab^a \coloneqq g^{ab}\nab_b$. Set
+$$R_{abcd} \coloneqq g_{ae}\Rm{e}{bcd}, \qquad R_{bd} \coloneqq \Rm{a}{bad}, \qquad R \coloneqq g^{bd}R_{bd}.$$
+\end{definition}
+
+\begin{fact}[Results used]\label{fact:used}
+The following are used without proof.
+\begin{enumerate}
+\item[(S1)] $\Rm{a}{bcd} = -\Rm{a}{bdc}$.
+\item[(S2)] $R_{abcd} = R_{cdab}$.
+\item[(S3)] The second Bianchi identity, proved in the companion note \emph{The Second Bianchi Identity}:
+$$\nab_e\Rm{a}{bcd} + \nab_c\Rm{a}{bde} + \nab_d\Rm{a}{bec} = 0.$$
+\end{enumerate}
+\end{fact}
+
+\section{Preparatory lemmas}
+
+\begin{lemma}[The inverse metric is parallel]\label{lem:ginv}
+$\nab_e g^{ab} = 0$.
+\end{lemma}
+
+\begin{proof}
+By the component formula of Convention~\ref{conv:extension}, $\nab_e\delta^a{}_c = 0 + \Gamma^a_{ef}\delta^f{}_c - \Gamma^f_{ec}\delta^a{}_f = 0$. Apply $\nab_e$ to $g^{ab}g_{bc}=\delta^a{}_c$. By (E3) and (E4),
+$$(\nab_e g^{ab})\,g_{bc} + g^{ab}\,\nab_e g_{bc} = 0.$$
+The second term vanishes since $\nab g=0$. Multiplying by $g^{cd}$ and summing over $c$ gives $\nab_e g^{ad}=0$.
+\end{proof}
+
+\begin{lemma}[$\nab$ commutes with raising, lowering and contraction]\label{lem:gymnastics}
+$\nab_e$ commutes with contractions and with raising and lowering of indices.
+\end{lemma}
+
+\begin{proof}
+Commutation with contractions is (E4). Raising is the tensor product with $g^{ab}$ followed by a contraction, so by (E3), (E4) and Lemma~\ref{lem:ginv}, $\nab_e(g^{ab}\omega_b) = (\nab_e g^{ab})\omega_b + g^{ab}\nab_e\omega_b = g^{ab}\nab_e\omega_b$, and likewise when further indices are present. Lowering is identical, using $\nab g=0$.
+\end{proof}
+
+\begin{lemma}[Contractions of the Riemann tensor]\label{lem:contractions}
+$$R_{bd}=R_{db}, \qquad \Rm{a}{bca} = -R_{bc}, \qquad g^{bc}\Rm{a}{bcd} = -g^{ae}R_{ed}.$$
+\end{lemma}
+
+\begin{proof}
+\emph{First.} By (S2), $R_{bd} = g^{ae}R_{ebad} = g^{ae}R_{adeb}$. Since $g^{ae}=g^{ea}$, renaming $a\leftrightarrow e$ gives $g^{ae}R_{edab} = \Rm{a}{dab} = R_{db}$.
+
+\emph{Second.} By (S1), $\Rm{a}{bca} = -\Rm{a}{bac} = -R_{bc}$.
+
+\emph{Third.} By (S2), $g^{bc}\Rm{a}{bcd} = g^{ae}g^{bc}R_{ebcd} = g^{ae}g^{bc}R_{cdeb} = g^{ae}\Rm{b}{deb}$. By the second and first identities, $\Rm{b}{deb} = -R_{de} = -R_{ed}$.
+\end{proof}
+
+\section{The contracted Bianchi identity}
+
+\begin{theorem}[Contracted Bianchi identity]\label{thm:contracted}
+$$\nab^a R_{ab} = \tfrac12\,\nab_b R.$$
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (first contraction).} Contract $a$ with $e$ in (S3). By (E4),
+$$\nab_a\Rm{a}{bcd} + \nab_c\Rm{a}{bda} + \nab_d\Rm{a}{bac} = 0.$$
+By Lemma~\ref{lem:contractions}, $\Rm{a}{bda} = -R_{bd}$, and by definition $\Rm{a}{bac}=R_{bc}$. By (E4) again,
+\begin{equation}\label{eq:once}
+\nab_a\Rm{a}{bcd} - \nab_c R_{bd} + \nab_d R_{bc} = 0.
+\end{equation}
+
+\emph{Step 2 (second contraction).} Multiply \eqref{eq:once} by $g^{bc}$ and sum. By Lemma~\ref{lem:gymnastics}, $g^{bc}$ may be moved inside each $\nab$.
+\begin{enumerate}
+\item[(a)] By Lemma~\ref{lem:contractions}, $g^{bc}\nab_a\Rm{a}{bcd} = \nab_a\big(g^{bc}\Rm{a}{bcd}\big) = -\nab_a\big(g^{ae}R_{ed}\big) = -g^{ae}\nab_a R_{ed} = -\nab^e R_{ed}$.
+\item[(b)] $-g^{bc}\nab_c R_{bd} = -\nab^b R_{bd}$.
+\item[(c)] $g^{bc}\nab_d R_{bc} = \nab_d\big(g^{bc}R_{bc}\big) = \nab_d R$.
+\end{enumerate}
+
+\emph{Step 3.} Summing (a)--(c) and renaming the summation indices $e,b$ to $a$,
+$$-2\,\nab^a R_{ad} + \nab_d R = 0.$$
+Renaming $d$ to $b$ gives the claim.
+\end{proof}
+
+\section{The Lean version}
+
+\begin{remark}[Statement]
+The file \lean{CurvatureIdentities/ContractedBianchi.lean} proves this as \lean{contracted_bianchi}, for PhysLib's \lean{CoordinateMetric}: a metric given by its components in one chart of a spacetime of dimension $1+d$. The metric is assumed to be $C^3$ at the point and invertible near it, in place of $C^\infty$. The right-hand side is written $\tfrac12\,\partial_b R$, which is the same by (E1). The index $d$ above is called \lean{k} in Lean.
+\end{remark}
+
+\begin{remark}[Route]
+The Lean proof contracts twice in the same order: \eqref{eq:once} is \lean{second_bianchi_contract}, and (a) is \lean{sum_ginvComp_mul_covariantDerivOneThree_riemannComp}. The preparatory lemmas are proved differently.
+\begin{enumerate}
+\item[(i)] In Lean, $\nab_c$ of a tensor is \emph{defined} by the component formula of Convention~\ref{conv:extension}, so (E3) and (E4) are not available as rules. Lemma~\ref{lem:gymnastics} is replaced by separate lemmas for the cases needed, each proved by expanding the Christoffel terms and cancelling them: \lean{covariantDerivOneOne_raise}, \lean{deriv_contract_ginvComp}, \lean{covariantDerivOneOne_contract} and \lean{sum_covariantDerivOneThree}.
+\item[(ii)] Lemma~\ref{lem:ginv} is proved from the formula for the derivative of an inverse matrix, not by applying $\nab_e$ to $g^{ab}g_{bc}=\delta^a{}_c$. It is stated as $\partial_c g^{ab} = -\Gamma^a_{ce}g^{eb} - \Gamma^b_{ce}g^{ae}$ (\lean{inverse_metric_compatibility}).
+\end{enumerate}
+Facts (S1), (S2) and the symmetry of $R_{bd}$ come from PhysLib.
+\end{remark}
+\end{document}

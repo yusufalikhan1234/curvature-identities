@@ -1,0 +1,27 @@
+\begin{convention}[Charts and indices]\label{conv:charts}
+$M$ is a smooth manifold of dimension $n$, all objects are of class $C^\infty$, and $(U,(x^1,\dots,x^n))$ is a chart with coordinate vector fields $\partial_a \coloneqq \partial/\partial x^a$. A repeated index, once up and once down, is summed. Every identity below is an equality of functions on $U$ for an arbitrary chart, and hence holds on $M$. Coordinate fields commute: $[\partial_c,\partial_d]=0$.
+\end{convention}
+
+\begin{convention}[Connection]\label{conv:connection}
+$g$ is a (pseudo-)Riemannian metric with components $g_{ab}=g_{ba}$ and inverse $g^{ab}=g^{ba}$, so $g^{ab}g_{bc}=\delta^a{}_c$. $\nab$ is its Levi-Civita connection, the unique torsion-free connection with $\nab g=0$. We write $\nab_c \coloneqq \nab_{\partial_c}$ on vector fields and define $\Gamma^a_{bc}$ by $\nab_b\partial_c = \Gamma^a_{bc}\,\partial_a$. Since $\nab$ is torsion-free and $[\partial_b,\partial_c]=0$,
+$$\nab_b\partial_c = \nab_c\partial_b, \qquad \Gamma^a_{bc}=\Gamma^a_{cb}.$$
+\end{convention}
+
+\begin{convention}[Covariant derivative of tensors]\label{conv:extension}
+$\nab_X$ extends uniquely to tensor fields of every type so that
+\begin{enumerate}
+\item[(E1)] $\nab_X f = Xf$ on functions;
+\item[(E2)] on vector fields $\nab_X$ is the given connection;
+\item[(E3)] $\nab_X(S\otimes T) = (\nab_X S)\otimes T + S\otimes\nab_X T$;
+\item[(E4)] $\nab_X$ commutes with every contraction;
+\item[(E5)] $\nab_{fX+hY}T = f\,\nab_X T + h\,\nab_Y T$.
+\end{enumerate}
+The components of $\nab T$ are written $\nab_c T^{a\cdots}{}_{b\cdots}$, and they are given by
+$$\nab_c T^{a\cdots}{}_{b\cdots} = \partial_c T^{a\cdots}{}_{b\cdots} + \Gamma^a_{ce}T^{e\cdots}{}_{b\cdots} + \cdots - \Gamma^e_{cb}T^{a\cdots}{}_{e\cdots} - \cdots,$$
+with one term $+\Gamma$ for each upper index and one term $-\Gamma$ for each lower index.
+\end{convention}
+
+\begin{definition}[Curvature]\label{def:curv}
+$R(X,Y)Z \coloneqq \nab_X\nab_Y Z - \nab_Y\nab_X Z - \nab_{[X,Y]}Z$. This is $C^\infty$-linear in each argument, and its components are defined by
+$$R(\partial_c,\partial_d)\partial_b = \Rm{a}{bcd}\,\partial_a.$$
+\end{definition}

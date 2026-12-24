@@ -1,0 +1,86 @@
+\input{preamble}
+\title{The Second Bianchi Identity}
+\begin{document}
+\maketitle
+
+\section{Conventions and definitions}
+\input{conventions}
+
+\section{Two lemmas}
+
+\begin{lemma}[Curvature as a commutator]\label{lem:commutator}
+As operators on vector fields on $U$, $[\nab_c,\nab_d] = R(\partial_c,\partial_d)$. In particular $R(\partial_c,\partial_d) = -R(\partial_d,\partial_c)$.
+\end{lemma}
+
+\begin{proof}
+Put $X=\partial_c$, $Y=\partial_d$ in Definition~\ref{def:curv}. By Convention~\ref{conv:charts}, $[\partial_c,\partial_d]=0$, so by (E5) the term $\nab_{[\partial_c,\partial_d]}Z$ vanishes. This leaves $R(\partial_c,\partial_d)Z = \nab_c\nab_d Z - \nab_d\nab_c Z$, which changes sign when $c$ and $d$ are exchanged.
+\end{proof}
+
+\begin{lemma}[Jacobi identity for commutators]\label{lem:jacobi}
+Let $A,B,C$ be $\R$-linear maps of a real vector space into itself, and $[A,B]\coloneqq AB-BA$. Then
+$$[A,[B,C]] + [B,[C,A]] + [C,[A,B]] = 0.$$
+\end{lemma}
+
+\begin{proof}
+Expanding,
+\begin{align*}
+[A,[B,C]] &= ABC - ACB - BCA + CBA,\\
+[B,[C,A]] &= BCA - BAC - CAB + ACB,\\
+[C,[A,B]] &= CAB - CBA - ABC + BAC.
+\end{align*}
+Each of the six products $ABC, ACB, BCA, CBA, BAC, CAB$ appears once with each sign, so the sum is $0$.
+\end{proof}
+
+\section{The second Bianchi identity}
+
+\begin{theorem}[Second Bianchi identity]\label{thm:bianchi2}
+$$\nab_e\Rm{a}{bcd} + \nab_c\Rm{a}{bde} + \nab_d\Rm{a}{bec} = 0.$$
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (commutators).} Regard $\nab_e,\nab_c,\nab_d$ as $\R$-linear maps of the space of vector fields on $U$. By Lemmas~\ref{lem:commutator} and \ref{lem:jacobi}, for every vector field $W$ on $U$,
+\begin{equation}\label{eq:jacobi}
+[\nab_e,R(\partial_c,\partial_d)]W + [\nab_c,R(\partial_d,\partial_e)]W + [\nab_d,R(\partial_e,\partial_c)]W = 0.
+\end{equation}
+
+\emph{Step 2 (Leibniz rule).} $R(\partial_c,\partial_d)W$ is a contraction of $R\otimes\partial_c\otimes\partial_d\otimes W$. By (E3) and (E4),
+$$(\nab_e R)(\partial_c,\partial_d,W) = \nab_e\big(R(\partial_c,\partial_d)W\big) - R(\nab_e\partial_c,\partial_d)W - R(\partial_c,\nab_e\partial_d)W - R(\partial_c,\partial_d)\nab_e W.$$
+The first and last terms on the right combine to $[\nab_e,R(\partial_c,\partial_d)]W$. Hence
+$$[\nab_e,R(\partial_c,\partial_d)]W = (\nab_e R)(\partial_c,\partial_d,W) + R(\nab_e\partial_c,\partial_d)W + R(\partial_c,\nab_e\partial_d)W.$$
+
+\emph{Step 3 (cyclic sum).} Substituting Step 2, and its two cyclic permutations, into \eqref{eq:jacobi},
+$$\sum_{\mathrm{cyc}(e,c,d)}(\nab_e R)(\partial_c,\partial_d,W) + \big(T_1+T_2+T_3+T_4+T_5+T_6\big) = 0,$$
+where
+\begin{align*}
+T_1 &= R(\nab_e\partial_c,\partial_d)W, & T_2 &= R(\partial_c,\nab_e\partial_d)W,\\
+T_3 &= R(\nab_c\partial_d,\partial_e)W, & T_4 &= R(\partial_d,\nab_c\partial_e)W,\\
+T_5 &= R(\nab_d\partial_e,\partial_c)W, & T_6 &= R(\partial_e,\nab_d\partial_c)W.
+\end{align*}
+
+\emph{Step 4 (cancellation).} By Convention~\ref{conv:connection}, $\nab_c\partial_e=\nab_e\partial_c$, $\nab_d\partial_c=\nab_c\partial_d$ and $\nab_e\partial_d=\nab_d\partial_e$. By antisymmetry of $R$ in its first two arguments,
+\begin{align*}
+T_4 &= R(\partial_d,\nab_e\partial_c)W = -R(\nab_e\partial_c,\partial_d)W = -T_1,\\
+T_6 &= R(\partial_e,\nab_c\partial_d)W = -R(\nab_c\partial_d,\partial_e)W = -T_3,\\
+T_2 &= R(\partial_c,\nab_d\partial_e)W = -R(\nab_d\partial_e,\partial_c)W = -T_5.
+\end{align*}
+Hence $T_1+\dots+T_6=0$.
+
+\emph{Step 5 (components).} Therefore
+$$(\nab_e R)(\partial_c,\partial_d,W) + (\nab_c R)(\partial_d,\partial_e,W) + (\nab_d R)(\partial_e,\partial_c,W) = 0.$$
+Take $W=\partial_b$. By Definition~\ref{def:curv}, the $a$-th component of $(\nab_e R)(\partial_c,\partial_d,\partial_b)$ is $\nab_e\Rm{a}{bcd}$, which gives the claim.
+\end{proof}
+
+\section{The Lean version}
+
+\begin{remark}[Statement]
+The file \lean{CurvatureIdentities/SecondBianchi.lean} proves this as \lean{second_bianchi}, for PhysLib's \lean{CoordinateMetric}: a metric given by its components in one chart of a spacetime of dimension $1+d$. The metric is assumed to be $C^3$ at the point and invertible near it, in place of $C^\infty$. The index $d$ above is called \lean{k} in Lean, where \lean{d} is the number of space dimensions.
+\end{remark}
+
+\begin{remark}[Route]
+The Lean proof follows the same steps, with two differences.
+\begin{enumerate}
+\item[(i)] In Lean, $\nab_c$ of a tensor is \emph{defined} by the component formula of Convention~\ref{conv:extension}, and $\Rm{a}{bcd}$ by its formula in the Christoffel symbols. Rules (E1)--(E5) are not used, and Step~2 becomes an identity between component expressions (\lean{covariantDerivOneThree_riemannComp}).
+\item[(ii)] Steps 1--4 are carried out only for $W=\partial_b$, whose covariant derivative $\nab_c\partial_b$ has components $\Gamma^a_{cb}$. Step~1 is \lean{covariantDeriv_jacobi}, and the cancellation of Step~4 is \lean{sum_christoffel_riemannComp_swap}.
+\end{enumerate}
+\end{remark}
+\end{document}
