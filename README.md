@@ -32,7 +32,6 @@ The first command downloads a prebuilt Mathlib. The second also compiles the par
 ## Credits
 
 - Authors: Yusuf Ali-Khan,  Claude (of course)...
--
 - The definitions of the metric, Christoffel symbols and curvature tensors, and many of the lemmas used, come from PhysLib, by the PhysLib community. PhysLib is released under the Apache 2.0 licence. It is downloaded when you build, and is not copied into this repository.
 - The proofs also use [Mathlib](https://github.com/leanprover-community/mathlib4).
 
